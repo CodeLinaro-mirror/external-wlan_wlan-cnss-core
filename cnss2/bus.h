@@ -79,4 +79,7 @@ int cnss_bus_get_msi_assignment(struct cnss_plat_data *plat_priv,
 				int *num_vectors,
 				u32 *user_base_data,
 				u32 *base_vector);
+u8 **cnss_bus_collect_rddm_seg_info(struct cnss_plat_data *plat_priv,
+				    u32 *rddm_entries,
+				    u32 *rddm_seg_len);
 #endif /* _CNSS_BUS_H */

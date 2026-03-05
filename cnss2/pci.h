@@ -425,4 +425,7 @@ void cnss_pci_dump_debug_reg(struct cnss_pci_data *pci_priv);
 #define KIWI_PCIE_HW_REVISION_REG	0x01A10010
 #define COLOGNE_PCIE_HW_REVISION_REG	0x01A85010
 
+u8 **cnss_pci_collect_rddm_seg_info(struct cnss_pci_data *pci_priv,
+				    u32 *rddm_entries,
+				    u32 *rddm_seg_len);
 #endif /* _CNSS_PCI_H */

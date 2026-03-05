@@ -331,6 +331,8 @@ enum cnss_driver_event_type {
 	CNSS_DRIVER_EVENT_FW_MEM_FILE_SAVE,
 	CNSS_DRIVER_EVENT_QDSS_TRACE_FREE,
 	CNSS_DRIVER_EVENT_QDSS_TRACE_REQ_DATA,
+	CNSS_DRIVER_EVENT_CALDB_RDDM_SAVE,
+	CNSS_DRIVER_EVENT_CALDB_RDDM_RESTORE,
 	CNSS_DRIVER_EVENT_MAX,
 };
 
@@ -805,6 +807,7 @@ size_t cnss_get_platform_name(struct cnss_plat_data *plat_priv,
 int cnss_iommu_map(struct iommu_domain *domain, unsigned long iova,
 		   phys_addr_t paddr, size_t size, int prot);
 int cnss_save_buf_to_file(char *buf, u32 buf_len, char *file_name);
+int cnss_caldb_rddm_reuse(struct cnss_plat_data *plat_priv, bool save);
 
 #define QCA_DUMP_BIN_PATH "/usr/sbin/qca-dump"
 #define FW_RDDM_DUMP "fw_rddm"
