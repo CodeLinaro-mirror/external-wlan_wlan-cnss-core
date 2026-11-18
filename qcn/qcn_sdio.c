@@ -1608,6 +1608,21 @@ static int qcn_sdio_runtime_idle(struct device *dev)
 	return -EBUSY;
 }
 
+static void qcn_sdio_runtime_pm_init(struct device *dev)
+{
+	pm_runtime_get_sync(dev);
+	pm_runtime_forbid(dev);
+	pm_runtime_set_active(dev);
+	pm_runtime_enable(dev);
+}
+
+static void qcn_sdio_runtime_pm_deinit(struct device *dev)
+{
+	pm_runtime_disable(dev);
+	pm_runtime_allow(dev);
+	pm_runtime_put_sync(dev);
+}
+
 static int qcn_sdio_lpm_set(struct qcn_sdio *sdio_ctxt, bool enable)
 {
 	pr_info("%s: %s\n", __func__, enable ? "enable" : "disable");
@@ -1639,6 +1654,9 @@ static inline int qcn_sdio_runtime_idle(struct device *dev)
 {
 	return -ENOTSUPP;
 }
+
+static void qcn_sdio_runtime_pm_init(struct device *dev) {}
+static void qcn_sdio_runtime_pm_deinit(struct device *dev) {}
 
 static inline int qcn_sdio_lpm_set(struct qcn_sdio *sdio_ctxt, bool enable)
 {
@@ -2009,6 +2027,7 @@ int qcn_sdio_probe(struct sdio_func *func, const struct sdio_device_id *id)
 		mmc_retune_disable(current_host);
 	}
 
+	qcn_sdio_runtime_pm_init(&func->dev);
 #ifdef BLOCK_SIZE_FIX
 	/* After setting this flag, the current block size will be the maximum
 	 * size in byte mode transmission.
@@ -2066,6 +2085,7 @@ static void qcn_sdio_remove(struct sdio_func *func)
 	qcn_sdio_ctxt_free();
 	pm_runtime_put(&func->dev);
 	mmc_retune_enable(current_host);
+	qcn_sdio_runtime_pm_deinit(&func->dev);
 }
 
 static const struct sdio_device_id qcn_sdio_devices[] = {
