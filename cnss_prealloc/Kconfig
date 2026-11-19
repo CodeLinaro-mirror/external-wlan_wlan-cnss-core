@@ -12,3 +12,10 @@ config CNSS_OUT_OF_TREE
 	bool "Build module out-of-tree"
 	help
 	  This enables building the module out of the main kernel tree
+
+config WLAN_MEMORY_OPT
+        bool "Enable WLAN memory optimization"
+        depends on WCNSS_MEM_PRE_ALLOC
+        help
+	  If enabled, will reduce the count of prealloc memory buffer pool
+	  and save memory.

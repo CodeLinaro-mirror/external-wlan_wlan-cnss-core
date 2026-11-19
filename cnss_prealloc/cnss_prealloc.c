@@ -62,6 +62,15 @@ struct cnss_pool {
  */
 
 /* size, min pool reserve, name, memorypool handler, cache handler*/
+#ifdef  CONFIG_WLAN_MEMORY_OPT
+static struct cnss_pool cnss_pools_default[] = {
+        {8 * 1024, 12, "cnss-pool-8k", NULL, NULL},
+        {16 * 1024, 4, "cnss-pool-16k", NULL, NULL},
+        {32 * 1024, 4, "cnss-pool-32k", NULL, NULL},
+        {64 * 1024, 1, "cnss-pool-64k", NULL, NULL},
+        {128 * 1024, 3, "cnss-pool-128k", NULL, NULL},
+};
+#else
 static struct cnss_pool cnss_pools_default[] = {
 	{8 * 1024, 16, "cnss-pool-8k", NULL, NULL, NULL},
 	{16 * 1024, 16, "cnss-pool-16k", NULL, NULL, NULL},
@@ -69,6 +78,7 @@ static struct cnss_pool cnss_pools_default[] = {
 	{64 * 1024, 38, "cnss-pool-64k", NULL, NULL, NULL},
 	{128 * 1024, 10, "cnss-pool-128k", NULL, NULL, NULL},
 };
+#endif
 
 static struct cnss_pool cnss_pools_adrastea[] = {
 	{8 * 1024, 2, "cnss-pool-8k", NULL, NULL, NULL},
@@ -106,11 +116,12 @@ spinlock_t pool_table_lock;
  * Return: Size
  *
  */
+
+
 static inline size_t cnss_pool_alloc_threshold(void)
 {
 	return cnss_pools[0].size;
 }
-
 /**
  * cnss_pool_int() - Initialize memory pools.
  *
