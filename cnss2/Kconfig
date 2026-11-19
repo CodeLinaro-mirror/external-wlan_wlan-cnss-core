@@ -105,6 +105,15 @@ config CNSS_SUPPORT_DUAL_DEV
 	  wlan card attach. Now just supports QCA6390 chip and does not support
 	  asynchronous probe.
 
+config CNSS2_CALDB_SEG_REUSE
+	bool "Enable CALDB segment reuse with RDDM buffer"
+	depends on CNSS2
+	help
+	  If enabled, CNSS platform driver will reuse the RDDM segment DDR
+	  memory to fill the CALDB memory requested by FW, instead of
+	  allocating a separate buffer. This saves memory on memory limited
+	  platforms.
+
 config CNSS2_CONDITIONAL_POWEROFF
 	bool "Enable/Disable conditional bus suspend and device power off"
 	depends on CNSS2
