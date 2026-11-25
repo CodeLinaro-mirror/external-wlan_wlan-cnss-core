@@ -386,16 +386,6 @@ bool cnss_is_dual_wlan_enabled(void)
 	return IS_ENABLED(CONFIG_CNSS_SUPPORT_DUAL_DEV);
 }
 
-bool cnss_is_caldb_seg_enable(struct cnss_plat_data *plat_priv)
-{
-#ifdef CONFIG_CNSS2_X86
-	return IS_ENABLED(CONFIG_CNSS2_CALDB_SEG_REUSE);
-#else
-	//TODO: get enable flag from DTS
-	return true;
-#endif
-}
-
 /**
  * cnss_get_mem_seg_count - Get segment count of memory
  * @type: memory type
