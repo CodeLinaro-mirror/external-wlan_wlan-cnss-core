@@ -127,6 +127,11 @@ unsigned long quirks;
 module_param(quirks, ulong, 0600);
 MODULE_PARM_DESC(quirks, "Debug quirks for the driver");
 #endif
+
+static bool caldb_rddm_reuse = true;
+module_param(caldb_rddm_reuse, bool, 0444);
+MODULE_PARM_DESC(caldb_rddm_reuse,
+		 "Enable/Disable CalDB RDDM reuse");
 #endif
 
 static struct cnss_fw_files FW_FILES_QCA6174_FW_3_0 = {
@@ -391,6 +396,14 @@ cnss_get_rc_num(struct cnss_plat_data *plat_priv)
 void cnss_get_bwscal_info(struct cnss_plat_data *plat_priv)
 {
 	plat_priv->no_bwscale = false;
+}
+
+static inline void
+cnss_get_caldb_rddm_reuse_info(struct cnss_plat_data *plat_priv)
+{
+	if (caldb_rddm_reuse)
+		cnss_set_feature_list(plat_priv,
+				      CNSS_CALDB_RDDM_REUSE_SUPPORT_V01);
 }
 #endif
 
@@ -6241,10 +6254,10 @@ static int cnss_probe(struct platform_device *plat_dev)
 	cnss_power_misc_params_init(plat_priv);
 	cnss_get_tcs_info(plat_priv);
 	cnss_get_cpr_info(plat_priv);
-	cnss_get_caldb_rddm_reuse_info(plat_priv);
 	cnss_aop_interface_init(plat_priv);
 	cnss_init_control_params(plat_priv);
 #endif
+	cnss_get_caldb_rddm_reuse_info(plat_priv);
 
 	ret = cnss_get_resources(plat_priv);
 	if (ret)
